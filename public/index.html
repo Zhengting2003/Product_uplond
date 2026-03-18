@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Product Upload with Images - Node.js</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-upload"></i> Excel Product Upload</h1>
+            <p class="subtitle">Upload products with images via Excel file</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Template Download Section -->
+            <div class="card template-card">
+                <div class="card-header">
+                    <i class="fas fa-download"></i>
+                    <h2>Step 1: Download Template</h2>
+                </div>
+                <div class="card-body">
+                    <p>Download our Excel template to ensure correct format</p>
+                    <button id="downloadTemplate" class="btn btn-primary">
+                        <i class="fas fa-file-excel"></i> Download Template
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="card upload-card">
+                <div class="card-header">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h2>Step 2: Upload Excel File</h2>
+                </div>
+                <div class="card-body">
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".xlsx,.xls" hidden>
+                        <i class="fas fa-file-excel upload-icon"></i>
+                        <h3>Drag & Drop your Excel file here</h3>
+                        <p>or</p>
+                        <button id="browseBtn" class="btn btn-secondary">
+                            <i class="fas fa-folder-open"></i> Browse Files
+                        </button>
+                        <p class="file-info">Supported: .xlsx, .xls (Max: 50MB)</p>
+                    </div>
+
+                    <div class="file-list" id="fileList"></div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="card progress-card" id="progressCard" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-spinner fa-pulse"></i>
+                    <h2>Processing...</h2>
+                </div>
+                <div class="card-body">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressStatus">Reading Excel file...</p>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="card preview-card" id="previewSection" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-eye"></i>
+                    <h2>Step 3: Preview Products</h2>
+                    <span class="badge" id="productCount">0 products</span>
+                </div>
+                <div class="card-body">
+                    <div class="products-grid" id="productsGrid"></div>
+
+                    <div class="summary-stats" id="summaryStats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Value:</span>
+                            <span class="stat-value" id="totalValue">$0.00</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Items:</span>
+                            <span class="stat-value" id="totalItems">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Errors Section -->
+            <div class="card error-card" id="errorSection" style="display: none;">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>Errors Found</h2>
+                </div>
+                <div class="card-body">
+                    <div class="error-list" id="errorList"></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons" id="actionButtons" style="display: none;">
+                <button id="confirmUpload" class="btn btn-success">
+                    <i class="fas fa-check"></i> Confirm Upload
+                </button>
+                <button id="cancelUpload" class="btn btn-danger">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
